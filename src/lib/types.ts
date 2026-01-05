@@ -4,4 +4,5 @@ export interface ShoppingListItem {
   quantity: number;
   category: string;
   purchased: boolean;
+  store?: string;
 }
