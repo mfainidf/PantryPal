@@ -16,13 +16,13 @@ export function ShoppingHistory({ history, categories, onAddItem }: ShoppingHist
     onAddItem({
       name: itemName,
       quantity: 1,
-      category: 'Other',
+      category: 'Altro',
     });
   };
 
   return (
     <div className="p-4 space-y-4">
-      <h3 className="font-headline font-semibold text-lg">Recently Purchased</h3>
+      <h3 className="font-headline font-semibold text-lg">Acquistati di Recente</h3>
       {history.length > 0 ? (
         <ScrollArea className="h-72 w-full">
           <div className="space-y-2 pr-4">
@@ -37,7 +37,7 @@ export function ShoppingHistory({ history, categories, onAddItem }: ShoppingHist
           </div>
         </ScrollArea>
       ) : (
-        <p className="text-sm text-muted-foreground text-center py-8">Your shopping history is empty.</p>
+        <p className="text-sm text-muted-foreground text-center py-8">La tua cronologia acquisti è vuota.</p>
       )}
     </div>
   );

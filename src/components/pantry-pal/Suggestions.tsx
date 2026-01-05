@@ -35,8 +35,8 @@ export function Suggestions({ pastPurchases, commonlyBoughtItems, categories, on
         console.error('Failed to get suggestions:', error);
         toast({
           variant: 'destructive',
-          title: 'Suggestion Failed',
-          description: 'Could not fetch suggestions at this time.',
+          title: 'Suggerimento Fallito',
+          description: 'Impossibile recuperare i suggerimenti in questo momento.',
         });
       }
     });
@@ -56,31 +56,31 @@ export function Suggestions({ pastPurchases, commonlyBoughtItems, categories, on
     onAddItem({
       name: itemName,
       quantity: 1,
-      category: 'Other',
+      category: 'Altro',
     });
   };
 
   return (
     <div className="p-4 space-y-4">
-      <h3 className="font-headline font-semibold text-lg">Need some ideas?</h3>
+      <h3 className="font-headline font-semibold text-lg">Hai bisogno di qualche idea?</h3>
       <form onSubmit={handleSearchSubmit} className="flex gap-2">
         <Input
-          placeholder="Search for an item..."
+          placeholder="Cerca un articolo..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <Button type="submit" size="icon" variant="outline" aria-label="Search" disabled={isPending}>
+        <Button type="submit" size="icon" variant="outline" aria-label="Cerca" disabled={isPending}>
           {isPending && searchTerm ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
         </Button>
       </form>
        <Button onClick={handleQuickSuggest} disabled={isPending} className="w-full">
         {isPending && !searchTerm ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-        Suggest Items
+        Suggerisci Articoli
       </Button>
 
       {suggestedItems.length > 0 && (
         <div className="space-y-2">
-          <h4 className="font-semibold text-sm">Suggestions:</h4>
+          <h4 className="font-semibold text-sm">Suggerimenti:</h4>
           <ScrollArea className="h-48 w-full">
              <div className="space-y-2 pr-4">
                 {suggestedItems.map((item, index) => (

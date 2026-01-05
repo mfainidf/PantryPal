@@ -36,8 +36,8 @@ export default function Home() {
     };
     setShoppingList((prev) => [...prev, itemToAdd]);
     toast({
-      title: 'Item Added',
-      description: `${newItem.name} has been added to your list.`,
+      title: 'Articolo Aggiunto',
+      description: `${newItem.name} è stato aggiunto alla tua lista.`,
     });
   };
   
@@ -49,8 +49,8 @@ export default function Home() {
     }));
     setShoppingList(prev => [...prev, ...itemsToAdd]);
      toast({
-      title: `${items.length} Items Added`,
-      description: `New ingredients have been added to your list.`,
+      title: `${items.length} Articoli Aggiunti`,
+      description: `Nuovi ingredienti sono stati aggiunti alla tua lista.`,
     });
   }
 
@@ -71,8 +71,8 @@ export default function Home() {
     if(purchasedItems.length === 0) {
       toast({
         variant: "destructive",
-        title: "No items to clear",
-        description: "You haven't marked any items as purchased.",
+        title: "Nessun articolo da cancellare",
+        description: "Non hai contrassegnato nessun articolo come acquistato.",
       });
       return;
     }
@@ -80,8 +80,8 @@ export default function Home() {
     setHistory(newHistory);
     setShoppingList((prev) => prev.filter((item) => !item.purchased));
     toast({
-      title: "List Cleaned Up!",
-      description: "Purchased items have been moved to your history.",
+      title: "Lista Pulita!",
+      description: "Gli articoli acquistati sono stati spostati nella tua cronologia.",
     });
   };
 
@@ -99,10 +99,10 @@ export default function Home() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-2xl font-headline font-bold">Your Shopping List</h2>
+                  <h2 className="text-2xl font-headline font-bold">La Tua Lista della Spesa</h2>
                   <Button variant="ghost" size="sm" onClick={handleClearPurchased} disabled={!shoppingList.some(i => i.purchased)}>
                     <Trash2 className="mr-2 h-4 w-4" />
-                    Clear Purchased
+                    Cancella Acquistati
                   </Button>
                 </div>
                 <ShoppingList
@@ -118,9 +118,9 @@ export default function Home() {
               <CardContent className="p-2 sm:p-4">
                 <Tabs defaultValue="suggestions">
                   <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="suggestions"><Lightbulb className="w-4 h-4 mr-1.5 hidden sm:inline-block"/>Suggestions</TabsTrigger>
-                    <TabsTrigger value="recipe"><UtensilsCrossed className="w-4 h-4 mr-1.5 hidden sm:inline-block"/>Recipe</TabsTrigger>
-                    <TabsTrigger value="history"><History className="w-4 h-4 mr-1.5 hidden sm:inline-block"/>History</TabsTrigger>
+                    <TabsTrigger value="suggestions"><Lightbulb className="w-4 h-4 mr-1.5 hidden sm:inline-block"/>Suggerimenti</TabsTrigger>
+                    <TabsTrigger value="recipe"><UtensilsCrossed className="w-4 h-4 mr-1.5 hidden sm:inline-block"/>Ricetta</TabsTrigger>
+                    <TabsTrigger value="history"><History className="w-4 h-4 mr-1.5 hidden sm:inline-block"/>Cronologia</TabsTrigger>
                   </TabsList>
                   <TabsContent value="suggestions" className="mt-4">
                     <Suggestions

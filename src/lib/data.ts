@@ -1,22 +1,22 @@
 import type { ShoppingListItem } from './types';
 
 export const CATEGORIES = [
-  "Produce",
-  "Dairy & Eggs",
-  "Meat & Seafood",
-  "Bakery & Bread",
-  "Pantry",
-  "Frozen Foods",
-  "Beverages",
-  "Snacks",
-  "Household",
-  "Other"
+  "Frutta e Verdura",
+  "Latticini e Uova",
+  "Carne e Pesce",
+  "Forno e Pane",
+  "Dispensa",
+  "Surgelati",
+  "Bevande",
+  "Snack",
+  "Casalinghi",
+  "Altro"
 ];
 
 export const COMMON_ITEMS = [
-  "Milk", "Bread", "Eggs", "Butter", "Cheese", "Apples", "Bananas", "Chicken Breast", "Ground Beef", "Pasta", "Rice", "Cereal", "Coffee", "Toilet Paper", "Olive Oil"
+  "Latte", "Pane", "Uova", "Burro", "Formaggio", "Mele", "Banane", "Petto di Pollo", "Carne Macinata", "Pasta", "Riso", "Cereali", "Caffè", "Carta Igienica", "Olio d'oliva"
 ];
 
 export const INITIAL_HISTORY: string[] = [
-  "Avocado", "Cherry Tomatoes", "Greek Yogurt", "Salmon Fillet", "Almond Milk"
+  "Avocado", "Pomodorini", "Yogurt Greco", "Filetto di Salmone", "Latte di Mandorla"
 ];

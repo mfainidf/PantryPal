@@ -21,7 +21,7 @@ interface RecipeImportProps {
 }
 
 const formSchema = z.object({
-  url: z.string().url('Please enter a valid URL.'),
+  url: z.string().url('Inserisci un URL valido.'),
 });
 
 interface Ingredient {
@@ -49,16 +49,16 @@ export function RecipeImport({ categories, onAddMultipleItems }: RecipeImportPro
       } else {
         toast({
           variant: 'destructive',
-          title: 'No Ingredients Found',
-          description: "We couldn't find any ingredients at that URL.",
+          title: 'Nessun Ingrediente Trovato',
+          description: "Non siamo riusciti a trovare nessun ingrediente a quell'URL.",
         });
       }
     } catch (error) {
       console.error('Failed to import recipe:', error);
       toast({
         variant: 'destructive',
-        title: 'Import Failed',
-        description: 'There was a problem importing the recipe. Please check the URL and try again.',
+        title: 'Importazione Fallita',
+        description: 'C\'è stato un problema durante l\'importazione della ricetta. Controlla l\'URL e riprova.',
       });
     } finally {
       setIsLoading(false);
@@ -76,15 +76,15 @@ export function RecipeImport({ categories, onAddMultipleItems }: RecipeImportPro
     if (selected.length === 0) {
       toast({
         variant: 'destructive',
-        title: 'No ingredients selected',
-        description: 'Please select some ingredients to add.',
+        title: 'Nessun ingrediente selezionato',
+        description: 'Seleziona alcuni ingredienti da aggiungere.',
       });
       return;
     }
     const itemsToAdd = selected.map(ing => ({
       name: ing.name,
       quantity: 1,
-      category: 'Other',
+      category: 'Altro',
     }));
     onAddMultipleItems(itemsToAdd);
     setIngredients([]);
@@ -93,7 +93,7 @@ export function RecipeImport({ categories, onAddMultipleItems }: RecipeImportPro
 
   return (
     <div className="p-4 space-y-4">
-      <h3 className="font-headline font-semibold text-lg">Import from Recipe URL</h3>
+      <h3 className="font-headline font-semibold text-lg">Importa da URL Ricetta</h3>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <FormField
@@ -102,7 +102,7 @@ export function RecipeImport({ categories, onAddMultipleItems }: RecipeImportPro
             render={({ field }) => (
               <FormItem>
                 <FormControl>
-                  <Input placeholder="https://example.com/your-favorite-recipe" {...field} />
+                  <Input placeholder="https://esempio.com/tua-ricetta-preferita" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -110,14 +110,14 @@ export function RecipeImport({ categories, onAddMultipleItems }: RecipeImportPro
           />
           <Button type="submit" disabled={isLoading} className="w-full">
             {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}
-            {isLoading ? 'Importing...' : 'Import Ingredients'}
+            {isLoading ? 'Importazione...' : 'Importa Ingredienti'}
           </Button>
         </form>
       </Form>
 
       {ingredients.length > 0 && (
         <div className="space-y-4">
-          <h4 className="font-semibold">Ingredients Found:</h4>
+          <h4 className="font-semibold">Ingredienti Trovati:</h4>
           <ScrollArea className="h-48 w-full rounded-md border p-4">
             <div className="space-y-2">
               {ingredients.map((ingredient, index) => (
@@ -134,7 +134,7 @@ export function RecipeImport({ categories, onAddMultipleItems }: RecipeImportPro
           </ScrollArea>
           <Button onClick={handleAddSelected} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
              <PlusCircle className="mr-2 h-4 w-4" />
-            Add Selected to List
+            Aggiungi Selezionati alla Lista
           </Button>
         </div>
       )}

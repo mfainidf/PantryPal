@@ -23,8 +23,8 @@ export function ShoppingList({ items, onDeleteItem, onTogglePurchased }: Shoppin
   if (items.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-muted-foreground">Your shopping list is empty.</p>
-        <p className="text-sm text-muted-foreground/80">Add some items to get started!</p>
+        <p className="text-muted-foreground">La tua lista della spesa è vuota.</p>
+        <p className="text-sm text-muted-foreground/80">Aggiungi alcuni articoli per iniziare!</p>
       </div>
     );
   }
@@ -54,7 +54,7 @@ export function ShoppingList({ items, onDeleteItem, onTogglePurchased }: Shoppin
                     id={item.id}
                     checked={item.purchased}
                     onCheckedChange={() => onTogglePurchased(item.id)}
-                    aria-label={`Mark ${item.name} as purchased`}
+                    aria-label={`Contrassegna ${item.name} come acquistato`}
                   />
                   <div className="flex-1 grid grid-cols-3 items-center gap-2">
                      <label
@@ -72,7 +72,7 @@ export function ShoppingList({ items, onDeleteItem, onTogglePurchased }: Shoppin
                         item.purchased && "line-through"
                       )}
                     >
-                      Qty: {item.quantity}
+                      Qtà: {item.quantity}
                     </span>
                   </div>
                   <Button
@@ -80,7 +80,7 @@ export function ShoppingList({ items, onDeleteItem, onTogglePurchased }: Shoppin
                     size="icon"
                     className="h-8 w-8 text-muted-foreground hover:text-destructive"
                     onClick={() => onDeleteItem(item.id)}
-                    aria-label={`Delete ${item.name}`}
+                    aria-label={`Elimina ${item.name}`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

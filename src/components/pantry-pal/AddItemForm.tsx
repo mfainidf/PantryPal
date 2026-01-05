@@ -24,9 +24,9 @@ interface AddItemFormProps {
 }
 
 const formSchema = z.object({
-  name: z.string().min(1, 'Item name is required.'),
-  quantity: z.coerce.number().min(1, 'Quantity must be at least 1.'),
-  category: z.string().min(1, 'Please select a category.'),
+  name: z.string().min(1, 'Il nome dell\'articolo è obbligatorio.'),
+  quantity: z.coerce.number().min(1, 'La quantità deve essere almeno 1.'),
+  category: z.string().min(1, 'Seleziona una categoria.'),
 });
 
 export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
@@ -47,7 +47,7 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Add a New Item</CardTitle>
+        <CardTitle className="font-headline text-2xl">Aggiungi un Nuovo Articolo</CardTitle>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -57,9 +57,9 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
               name="name"
               render={({ field }) => (
                 <FormItem className="sm:col-span-3">
-                  <FormLabel>Item Name</FormLabel>
+                  <FormLabel>Nome Articolo</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Organic Apples" {...field} />
+                    <Input placeholder="es. Mele Biologiche" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -70,7 +70,7 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
               name="quantity"
               render={({ field }) => (
                 <FormItem className="sm:col-span-1">
-                  <FormLabel>Qty</FormLabel>
+                  <FormLabel>Qtà</FormLabel>
                   <FormControl>
                     <Input type="number" min="1" {...field} />
                   </FormControl>
@@ -83,11 +83,11 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
               name="category"
               render={({ field }) => (
                 <FormItem className="sm:col-span-2">
-                  <FormLabel>Category</FormLabel>
+                  <FormLabel>Categoria</FormLabel>
                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a category" />
+                        <SelectValue placeholder="Seleziona una categoria" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -104,7 +104,7 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
             />
             <Button type="submit" className="w-full sm:w-auto sm:col-span-6 bg-accent text-accent-foreground hover:bg-accent/90">
               <PlusCircle className="mr-2 h-4 w-4" />
-              Add to List
+              Aggiungi alla Lista
             </Button>
           </form>
         </Form>
