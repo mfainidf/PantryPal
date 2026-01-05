@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { ShoppingListItem } from '@/lib/types';
-import { CATEGORIES, COMMON_ITEMS, INITIAL_HISTORY } from '@/lib/data';
+import type { ShoppingListItem, User } from '@/lib/types';
+import { CATEGORIES, COMMON_ITEMS, USERS } from '@/lib/data';
 
 import { Header } from '@/components/pantry-pal/Header';
 import { AddItemForm } from '@/components/pantry-pal/AddItemForm';
@@ -16,17 +16,31 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { History, Lightbulb, UtensilsCrossed, Trash2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+// Helper to initialize state from data
+const initializeUserStates = <T,>(initialData: { [key: string]: T[] }): { [key: string]: T[] } => {
+  const state: { [key: string]: T[] } = {};
+  USERS.forEach(user => {
+    state[user.id] = initialData[user.id] || [];
+  });
+  return state;
+};
+
 export default function Home() {
   const { toast } = useToast();
-  const [shoppingList, setShoppingList] = useState<ShoppingListItem[]>([]);
-  const [history, setHistory] = useState<string[]>(INITIAL_HISTORY);
   const [isMounted, setIsMounted] = useState(false);
+  const [currentUser, setCurrentUser] = useState<User>(USERS[0]);
+  
+  // Initialize state for all users
+  const [shoppingLists, setShoppingLists] = useState<{ [key: string]: ShoppingListItem[] }>(() => initializeUserStates<{ [key: string]: ShoppingListItem[] } | any>({}));
+  const [histories, setHistories] = useState<{ [key: string]: string[] }>(() => initializeUserStates<{ [key: string]: string[] } | any>({ user1: ["Avocado", "Pomodorini"], user2: ["Yogurt Greco", "Filetto di Salmone"], user3: ["Latte di Mandorla"] }));
 
   useEffect(() => {
     setIsMounted(true);
     // In a real app, you'd fetch this from a DB or local storage
-    // For now, we just ensure it runs on client
   }, []);
+
+  const currentShoppingList = shoppingLists[currentUser.id] || [];
+  const currentHistory = histories[currentUser.id] || [];
 
   const handleAddItem = (newItem: Omit<ShoppingListItem, 'id' | 'purchased'>) => {
     const itemToAdd: ShoppingListItem = {
@@ -34,10 +48,13 @@ export default function Home() {
       id: `${Date.now()}-${Math.random()}`,
       purchased: false,
     };
-    setShoppingList((prev) => [...prev, itemToAdd]);
+    setShoppingLists(prev => ({
+      ...prev,
+      [currentUser.id]: [...(prev[currentUser.id] || []), itemToAdd],
+    }));
     toast({
       title: 'Articolo Aggiunto',
-      description: `${newItem.name} è stato aggiunto alla tua lista.`,
+      description: `${newItem.name} è stato aggiunto alla lista di ${currentUser.name}.`,
     });
   };
   
@@ -47,27 +64,34 @@ export default function Home() {
       id: `${Date.now()}-${Math.random()}-${item.name}`,
       purchased: false,
     }));
-    setShoppingList(prev => [...prev, ...itemsToAdd]);
+    setShoppingLists(prev => ({
+      ...prev,
+      [currentUser.id]: [...(prev[currentUser.id] || []), ...itemsToAdd],
+    }));
      toast({
       title: `${items.length} Articoli Aggiunti`,
-      description: `Nuovi ingredienti sono stati aggiunti alla tua lista.`,
+      description: `Nuovi ingredienti sono stati aggiunti alla lista di ${currentUser.name}.`,
     });
   }
 
   const handleDeleteItem = (id: string) => {
-    setShoppingList((prev) => prev.filter((item) => item.id !== id));
+     setShoppingLists(prev => ({
+      ...prev,
+      [currentUser.id]: (prev[currentUser.id] || []).filter((item) => item.id !== id),
+    }));
   };
 
   const handleTogglePurchased = (id: string) => {
-    setShoppingList((prev) =>
-      prev.map((item) =>
+     setShoppingLists(prev => ({
+      ...prev,
+      [currentUser.id]: (prev[currentUser.id] || []).map((item) =>
         item.id === id ? { ...item, purchased: !item.purchased } : item
-      )
-    );
+      ),
+    }));
   };
 
   const handleClearPurchased = () => {
-    const purchasedItems = shoppingList.filter((item) => item.purchased);
+    const purchasedItems = currentShoppingList.filter((item) => item.purchased);
     if(purchasedItems.length === 0) {
       toast({
         variant: "destructive",
@@ -76,12 +100,19 @@ export default function Home() {
       });
       return;
     }
-    const newHistory = [...new Set([...purchasedItems.map(i => i.name), ...history])];
-    setHistory(newHistory);
-    setShoppingList((prev) => prev.filter((item) => !item.purchased));
+    const newHistoryItems = purchasedItems.map(i => i.name);
+    setHistories(prev => ({
+        ...prev,
+        [currentUser.id]: [...new Set([...newHistoryItems, ...(prev[currentUser.id] || [])])],
+    }));
+    setShoppingLists(prev => ({
+        ...prev,
+        [currentUser.id]: (prev[currentUser.id] || []).filter((item) => !item.purchased)
+    }));
+    
     toast({
       title: "Lista Pulita!",
-      description: "Gli articoli acquistati sono stati spostati nella tua cronologia.",
+      description: `Gli articoli acquistati sono stati spostati nella cronologia di ${currentUser.name}.`,
     });
   };
 
@@ -91,7 +122,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
-      <Header />
+      <Header 
+        users={USERS}
+        currentUser={currentUser}
+        onUserChange={setCurrentUser}
+      />
       <main className="container mx-auto p-4 md:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-3 space-y-6">
@@ -99,14 +134,14 @@ export default function Home() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-2xl font-headline font-bold">La Tua Lista della Spesa</h2>
-                  <Button variant="ghost" size="sm" onClick={handleClearPurchased} disabled={!shoppingList.some(i => i.purchased)}>
+                  <h2 className="text-2xl font-headline font-bold">Lista di {currentUser.name}</h2>
+                  <Button variant="ghost" size="sm" onClick={handleClearPurchased} disabled={!currentShoppingList.some(i => i.purchased)}>
                     <Trash2 className="mr-2 h-4 w-4" />
                     Cancella Acquistati
                   </Button>
                 </div>
                 <ShoppingList
-                  items={shoppingList}
+                  items={currentShoppingList}
                   onDeleteItem={handleDeleteItem}
                   onTogglePurchased={handleTogglePurchased}
                 />
@@ -124,7 +159,7 @@ export default function Home() {
                   </TabsList>
                   <TabsContent value="suggestions" className="mt-4">
                     <Suggestions
-                      pastPurchases={history}
+                      pastPurchases={currentHistory}
                       commonlyBoughtItems={COMMON_ITEMS}
                       onAddItem={handleAddItem}
                       categories={CATEGORIES}
@@ -134,7 +169,7 @@ export default function Home() {
                     <RecipeImport onAddMultipleItems={handleAddMultipleItems} categories={CATEGORIES} />
                   </TabsContent>
                   <TabsContent value="history" className="mt-4">
-                    <ShoppingHistory history={history} onAddItem={handleAddItem} categories={CATEGORIES} />
+                    <ShoppingHistory history={currentHistory} onAddItem={handleAddItem} categories={CATEGORIES} />
                   </TabsContent>
                 </Tabs>
               </CardContent>

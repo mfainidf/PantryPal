@@ -1,4 +1,4 @@
-import type { ShoppingListItem } from './types';
+import type { User } from './types';
 
 export const CATEGORIES = [
   "Frutta e Verdura",
@@ -17,6 +17,14 @@ export const COMMON_ITEMS = [
   "Latte", "Pane", "Uova", "Burro", "Formaggio", "Mele", "Banane", "Petto di Pollo", "Carne Macinata", "Pasta", "Riso", "Cereali", "Caffè", "Carta Igienica", "Olio d'oliva"
 ];
 
-export const INITIAL_HISTORY: string[] = [
-  "Avocado", "Pomodorini", "Yogurt Greco", "Filetto di Salmone", "Latte di Mandorla"
+export const USERS: User[] = [
+  { id: 'user1', name: 'Mamma' },
+  { id: 'user2', name: 'Papà' },
+  { id: 'user3', name: 'Figlio' },
 ];
+
+export const INITIAL_HISTORY: { [key: string]: string[] } = {
+  user1: ["Avocado", "Pomodorini", "Yogurt Greco"],
+  user2: ["Filetto di Salmone", "Latte di Mandorla"],
+  user3: ["Cereali per la colazione", "Succo d'arancia"],
+};

@@ -6,3 +6,8 @@ export interface ShoppingListItem {
   purchased: boolean;
   store?: string;
 }
+
+export interface User {
+  id: string;
+  name: string;
+}
