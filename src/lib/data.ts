@@ -3,6 +3,7 @@ import type { User } from './types';
 export const CATEGORIES = [
   "Frutta e Verdura",
   "Latticini e Uova",
+  "Colazione",
   "Carne e Pesce",
   "Forno e Pane",
   "Dispensa",
@@ -18,9 +19,9 @@ export const COMMON_ITEMS = [
 ];
 
 export const USERS: User[] = [
-  { id: 'user1', name: 'Mamma' },
-  { id: 'user2', name: 'Papà' },
-  { id: 'user3', name: 'Figlio' },
+  { id: 'user1', name: 'Anna' },
+  { id: 'user2', name: 'Marco' },
+  { id: 'user3', name: 'Lore' },
 ];
 
 export const INITIAL_HISTORY: { [key: string]: string[] } = {
