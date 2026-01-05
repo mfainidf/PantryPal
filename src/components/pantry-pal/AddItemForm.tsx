@@ -51,12 +51,12 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 sm:grid-cols-6 gap-4 items-end">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-6 gap-4 items-end">
             <FormField
               control={form.control}
               name="name"
               render={({ field }) => (
-                <FormItem className="sm:col-span-3">
+                <FormItem className="md:col-span-3">
                   <FormLabel>Nome Articolo</FormLabel>
                   <FormControl>
                     <Input placeholder="es. Mele Biologiche" {...field} />
@@ -69,7 +69,7 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
               control={form.control}
               name="quantity"
               render={({ field }) => (
-                <FormItem className="sm:col-span-1">
+                <FormItem className="md:col-span-1">
                   <FormLabel>Qtà</FormLabel>
                   <FormControl>
                     <Input type="number" min="1" {...field} />
@@ -82,7 +82,7 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
               control={form.control}
               name="category"
               render={({ field }) => (
-                <FormItem className="sm:col-span-2">
+                <FormItem className="md:col-span-2">
                   <FormLabel>Categoria</FormLabel>
                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
@@ -102,7 +102,7 @@ export function AddItemForm({ categories, onAddItem }: AddItemFormProps) {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full sm:w-auto sm:col-span-6 bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button type="submit" className="w-full md:col-span-6 bg-accent text-accent-foreground hover:bg-accent/90">
               <PlusCircle className="mr-2 h-4 w-4" />
               Aggiungi alla Lista
             </Button>
